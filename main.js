@@ -10,7 +10,7 @@ let win;
 function createWindow(){
     win = new electron.BrowserWindow();
     win.loadURL(url.format({
-        pathname: path.join(__dirname, "front_end/index.html"),
+        pathname: path.join(__dirname, "front_end/main.html"),
         protocol: "file",
         slashes: true,
     }));

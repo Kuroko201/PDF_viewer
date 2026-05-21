@@ -1,0 +1,58 @@
+<html>
+    <head>
+        <title>PDF_viewer</title>
+         <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div class="menu_bar">
+            <button onclick="toggleSidebar()">Sidebar</button>
+           <button onclick="add_group()">Add +</button>
+           
+        </div>
+        
+        <div class="container">
+            <div class="sidebar" id="sidebar" >
+                <h2 class="sidebar_title">The Grouping</h2>
+
+                <div class="add_group" id="add_group">
+                    <input placeholder="Enter the group name" id="input_group_name">
+                </div>
+
+                <div class="group_list" id="group_list">
+                    Hello
+                </div>
+            </div>
+
+        </div>
+
+    </body>
+
+    <script>
+        let group_list = [];
+        document.getElementById("sidebar").classList.remove("hidden");
+        document.getElementById("add_group").classList.add("hidden");
+
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("hidden");
+            document.getElementById("add_group").classList.add("hidden");
+            document.getElementById("input_group_name").value = "";
+        }
+
+        function add_group() {
+            document.getElementById("sidebar").classList.remove("hidden");
+            document.getElementById("add_group").classList.remove("hidden");
+        }
+
+        document.getElementById("input_group_name").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                const inputValue = this.value;
+                let group_name = document.createElement("div");
+                group_name.textContent = inputValue;
+                document.querySelector('.group_list').appendChild(group_name);
+                this.value = "";
+            }
+        });
+
+    </script>
+</html>

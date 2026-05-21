@@ -1,3 +1,7 @@
+body{
+    margin: 0;
+}
+
 .container {
   display: flex;
   height: 100vh;
@@ -5,8 +9,24 @@
 
 .sidebar{
     background-color: gray;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    transform: translateX(0);
+    
 }
 
-.sidebar title{
-    padding: 0;
+.sidebar.hidden {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+.add_group.hidden{
+    display: none;
+}
+
+.sidebar_title{
+    margin: 0;
+}
+
+.menu_bar{
+    background-color: aqua;
 }
